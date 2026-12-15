@@ -10,51 +10,55 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		yTxGLzoBMygv8OH8Llq/UQWvT2Y=
+		JB7DmZD/IWxPcHTtxevtGMhd0JE=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		RbOINi7rE6WelogAxtt+X7mgoK0=
+		rhYJGBiJLk6OYc4oVctXdP9vmes=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		AzFsTwNHqh00D0AYYIrN4tSqbpA=
+		Sl0/FwXq6JsgTD9qvqNCZYeVrWw=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		axQ9M+8L4R3LvfYdAGzuEH9yIKE=
+		YK8K0dwuObisAHUTa6zBlo1K/eQ=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		AzFsTwNHqh00D0AYYIrN4tSqbpA=
+		Sl0/FwXq6JsgTD9qvqNCZYeVrWw=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		IOl7cjL8wdCC6MgWuJ85Ab/AbWg=
+		nwhC/heyEqJmH0b19Kd3P/8XwKw=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		RbOINi7rE6WelogAxtt+X7mgoK0=
+		rhYJGBiJLk6OYc4oVctXdP9vmes=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		vdtLyItwrV7FVCq8ljtt7wBDg5o=
+		z+rUrxB8jDzHm2iZ/Lv05TuBbc4=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		OYzSdke+1mQMfYKR00g3tcPX7hg=
+		GgV/ih4ym6iHeXC5nBmLd+laYZI=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		vdtLyItwrV7FVCq8ljtt7wBDg5o=
+		z+rUrxB8jDzHm2iZ/Lv05TuBbc4=
 		</data>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		2gSPmW8ZObpSjXoHYM774q9DkvE=
+		PohELrKEknDmrApxjE1XKRm9m9w=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
 		v0fom9leN6GOIgP3Gsp3BMEU+9Y=
+		</data>
+		<key>PrivacyInfo.xcprivacy</key>
+		<data>
+		oxML1TzBOQP0lDM0BaMxKffUqYQ=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -70,70 +74,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			CjGKOXzrwSLDxOuH3OjVe7bnNv6yaFYMOBkoh+HOCtE=
+			NEhwpKfyEGnF7202sBZwxZ8WsqjoOksvmNblw+QH9qQ=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			f5nmnskjmOOjq2uQy31PZG7mfR7GCCUZXqGPp4WN48Q=
+			iACGc5J+IK786/I6KDkSeEw/Y06QWEvCs95xf64Lvg4=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qjPwq2A9k+DSKMKzhMuCx0o07u+2Vr45mCXUQvmbmZk=
+			1N5ovLvJjBntbm9wcONrS3v9NC5KEZiIuQOsUOu+U9o=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			f5nmnskjmOOjq2uQy31PZG7mfR7GCCUZXqGPp4WN48Q=
+			iACGc5J+IK786/I6KDkSeEw/Y06QWEvCs95xf64Lvg4=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fbBku0c3/B4FFgLPc4XI3pyhdfUQB/DCLF6HZPMwjBY=
+			Bryz5aACLy7DT+nPLajszTGJ7aSqkcucuvbNMGeSyeM=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CjGKOXzrwSLDxOuH3OjVe7bnNv6yaFYMOBkoh+HOCtE=
+			NEhwpKfyEGnF7202sBZwxZ8WsqjoOksvmNblw+QH9qQ=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qT8Kwe3FymGY6qzJkLdzgRWvTBHlFPfO2jQ4DtXu5n0=
+			MZi+CgJdPMtNtjxGnK5Cv2778oGD5dZ18Nlgrp1qkH8=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ViwbEBrCDe6rbBLG2Dq+NNCgFeKxMXNfjpfZ2RV7SrA=
+			tzYDXPGyfpLevbi0fHDdW79FlHXIUcJ3ZWE1m5bjJTA=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qT8Kwe3FymGY6qzJkLdzgRWvTBHlFPfO2jQ4DtXu5n0=
+			MZi+CgJdPMtNtjxGnK5Cv2778oGD5dZ18Nlgrp1qkH8=
 			</data>
 		</dict>
 		<key>Modules/JentisSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			E5lKthCaZ+zPTF0LNk6uInLfwYp1RM6dYxr9r/sXxyA=
+			g0wsmsgrVAeBC6GO4cGkQzd8FO7cKPCofXxO+8Pibls=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -141,6 +145,13 @@
 			<key>hash2</key>
 			<data>
 			VDglecqDCxBe25sU1uDqCo1vDEtzCLgRPgCQi3X07T8=
+			</data>
+		</dict>
+		<key>PrivacyInfo.xcprivacy</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RDA7GwtEidiL0Yf2bcQ3ojSYcmzjvoZ9ftBBxO/5TZM=
 			</data>
 		</dict>
 	</dict>

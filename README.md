@@ -4,6 +4,8 @@
 ## Overview
 JentisSDK is a robust iOS SDK designed to facilitate app tracking to Jentis. This documentation provides details on installation, initialization, and usage of the SDK, including advanced configuration options.
 
+Requires iOS 15 or later. See [CHANGELOG.md](CHANGELOG.md) for changes between releases.
+
 ---
 
 ## Table of Contents
@@ -11,10 +13,11 @@ JentisSDK is a robust iOS SDK designed to facilitate app tracking to Jentis. Thi
 2. [Initialization](#initialization)
 3. [Usage](#usage)
    - [Setting User Consents](#setting-user-consents)
+   - [User and Session Identifiers](#user-and-session-identifiers)
+   - [How Sessions Work](#how-sessions-work)
+   - [Advertising ID](#advertising-id)
    - [Tracking Custom Events](#tracking-custom-events)
    - [Submitting Data](#submitting-data)
-   - [Adding Enrichments](#adding-enrichments)
-   - [Adding Custom Enrichments](#adding-custom-enrichments)
    - [Add to Cart](#add-to-cart)
    - [Configuring Log Level](#configuring-log-level)
 4. [TrackConfig Details](#trackconfig-details)
@@ -68,30 +71,100 @@ struct MyApp: App {
 ## Usage
 
 ### Setting User Consents
-Set user consents for different vendors. `setConsents` is `async` and returns a `Result`:
+Set user consents per vendor (the key is the vendor ID configured in your JENTIS container). `updateConsents` stores the consents and sends them to JENTIS; it throws if sending fails (the consents are stored either way):
 ```swift
-let result = await TrackingService.shared.setConsents([
-    "googleanalytics": .allow,
-    "facebook": .deny
-])
-
-switch result {
-case .success:
+do {
+    try await TrackingService.shared.updateConsents([
+        "googleanalytics": .allow,
+        "facebook": .deny
+    ])
     print("Consents updated")
-case .failure(let error):
-    print("Failed to update consents: \(error)")
+} catch {
+    print("Failed to send consents: \(error)")
 }
 ```
+
+Read the consents that were last set (empty if none were set yet):
+```swift
+let consents = try TrackingService.shared.consents   // [String: ConsentStatus]
+```
+
+> `setConsents(_:)`, which returns a `Result<Bool, Error>`, is deprecated. It still works and calls `updateConsents(_:)`.
+
+### User and Session Identifiers
+Read or set the User-ID and Session-ID:
+```swift
+let tracking = try TrackingService.shared
+
+let userID = tracking.userID          // generated and stored on first access
+tracking.userID = "crm-customer-42"   // use your own ID; kept across app launches
+
+let sessionID = tracking.sessionID    // starts a session if none is active
+tracking.sessionID = "my-session-id"
+```
+
+If the IDs are already known at startup, pass them to `configure` instead. Both are optional; omit either one to let the SDK load or generate it:
+```swift
+JentisService.configure(with: config, userID: "crm-customer-42", sessionID: "restored-session")
+```
+
+- After an ID is created or changed, the next request reports it with action `new`; later requests report `update`.
+- Setting an empty value is ignored (an error is logged).
+- A custom User-ID is used as-is; it does not have to follow the SDK's generated format.
+
+> `SessionManager.getCurrentSessionID()` and `SessionManager.setCurrentSessionID(_:)` are deprecated; use `TrackingService.shared.sessionID`.
+
+### How Sessions Work
+- A session starts with the first event (or `sessionID` read) after the app starts.
+- It stays alive as long as the app is in the foreground, no matter how long there are no events.
+- While the app is in the background, the session ends after `sessionTimeoutInSeconds` (default 1800 = 30 minutes). Coming back earlier continues the same session.
+- When the app is terminated, the session ends. Every app launch starts a new session.
+
+The SDK observes the app lifecycle automatically; you don't need to call `SessionManager.startObservingAppLifecycle()` (deprecated).
+
+### Advertising ID
+The SDK can send the device advertising ID (IDFA) as the standard property `app_device_ad_id`. Collection is off by default and the setting is kept across app launches:
+```swift
+try TrackingService.shared.isAdIDCollectionEnabled = true
+```
+
+`app_device_ad_id` is only sent when **all** of these are true (checked on every event):
+- `isAdIDCollectionEnabled` is `true`,
+- the user authorized tracking via App Tracking Transparency (`ATTrackingManager.trackingAuthorizationStatus == .authorized`),
+- the system returns a non-zero identifier.
+
+Otherwise the property is left out of the payload.
+
+The SDK never shows the ATT prompt. Your app is responsible for obtaining the user's consent and ATT authorization (`ATTrackingManager.requestTrackingAuthorization`, with `NSUserTrackingUsageDescription` in your `Info.plist`). If you enable this, declare tracking and the Device ID data type in your App Store privacy label.
+
+The SDK ships a privacy manifest (`PrivacyInfo.xcprivacy`) declaring tracking, the collected data types and its use of `UserDefaults`.
 
 ### Tracking Custom Events
 Track custom events using `push`:
 ```swift
-TrackingService.shared.push([
+try TrackingService.shared.push([
     "track": "pageview",
     "title": "Home Page",
     "url": "https://example.com"
 ])
 ```
+
+`"track"` names the command and `"type"` its type. Both are optional.
+
+#### Property Values
+`push` and `addToCart` take `[String: JentisPropertyValue]`. Pass native values: `String`, `Bool`, `Int`, `Double`, `Float`, or arrays and sets of them. Numbers and booleans are sent as JSON numbers and booleans, not as strings.
+```swift
+try TrackingService.shared.push([
+    "track": "product",
+    "id": "12345",
+    "quantity": 2,
+    "price": 49.99,
+    "on_sale": true,
+    "sizes": ["S", "M"]
+])
+```
+
+If you build the properties in a variable, type it as `[String: JentisPropertyValue]`. Passing `[String: Any]` still works but is deprecated: values of unsupported types (for example `Date`) are left out and a warning is logged.
 
 ### Submitting Data
 Submit all stored events to the server:
@@ -99,41 +172,13 @@ Submit all stored events to the server:
 try await TrackingService.shared.submit()
 ```
 
-### Adding Enrichments
-Add enrichments to tracking payloads:
-```swift
-TrackingService.shared.addEnrichment(
-    pluginId: "userSession",
-    arguments: [
-        "sessionStart": "2024-11-21T10:00:00Z",
-        "isPremiumUser": true
-    ],
-    variables: ["sessionId", "userType"]
-)
-```
-
-### Adding Custom Enrichments
-Add custom enrichments to tracking payloads. `arguments` is `[String: CodableValue]`, so wrap values in the matching case (`.string`, `.bool`, `.integer`, `.decimalNumber`, `.array`):
-```swift
-TrackingService.shared.addCustomEnrichment(
-   pluginId: "enrichment_xxxlprodfeed",
-   arguments: [
-       "account": .string("JENTIS TEST ACCOUNT"),
-       "page_title": .string("MY PAGE TITLE"),
-       "productId": .array([.string("123"), .string("ABC"), .string("3")]),
-       "baseProductId": .array([.string("1")])
-   ],
-   variables: ["enrichment_product_variant"]
-)
-```
-
 ### Add to Cart
-Push an "Add to Cart" action and submit the data:
+Push an "Add to Cart" action and submit the data. The SDK adds the `product_` prefix, so `id` is sent as `product_id`:
 ```swift
 try await TrackingService.shared.addToCart([
-    "product_id": "12345",
-    "quantity": "2",
-    "price": "49.99"
+    "id": "12345",
+    "quantity": 2,
+    "price": 49.99
 ])
 ```
 
@@ -163,7 +208,7 @@ The `TrackConfig` class manages the configuration of the SDK. Below are its prop
 | `environment`         | `.live/.stage`  | Tracking environment                | `.stage`    |
 | `version`                | `String?`       | Optional version for debug          | `nil`       |
 | `debugCode`              | `String?`       | Optional debug code                 | `nil`       |
-| `sessionTimeoutInSeconds`| `TimeInterval?` | Session timeout in seconds          | `nil`       |
+| `sessionTimeoutInSeconds`| `TimeInterval?` | Max time in background before a new session starts | `nil` (1800) |
 | `authorizationToken`     | `String`        | Token for authorization             | `""`        |
 | `customProtocol`         | `String?`       | Custom protocol (e.g., `http`)      | `"https"`   |
 | `enableOfflineTracking`  | `Bool`          | Enable offline event caching        | `false`     |
